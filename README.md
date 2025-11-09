@@ -2,6 +2,10 @@
 
 An intelligent MCP (Model Context Protocol) server that orchestrates multiple MCP servers and provides AI-enhanced workflow automation with **production-ready context engine capabilities**.
 
+<a href="https://glama.ai/mcp/servers/@Phoenixrr2113/Orchestrator-MCP">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@Phoenixrr2113/Orchestrator-MCP/badge" alt="Orchestrator MCP server" />
+</a>
+
 ## 🌟 Features
 
 ### Core Orchestration
