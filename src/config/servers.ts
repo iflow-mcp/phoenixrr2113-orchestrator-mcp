@@ -1,6 +1,6 @@
 /**
  * Server configurations
- * Moved from orchestrator/server-configs.ts to match planned structure
+ * Modified for local testing - all external servers disabled
  */
 
 /**
@@ -33,7 +33,7 @@ export interface EnhancedServerConfig {
 
 /**
  * Registry of available MCP servers with their execution configurations
- * Organized by development phases for systematic rollout
+ * All servers disabled for local testing - only orchestrator native tools available
  */
 export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
 
@@ -41,7 +41,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'filesystem': {
     name: 'filesystem',
     description: 'Secure file operations with configurable access controls',
-    enabled: true,
+    enabled: false, // Disabled for local testing
     runtime: 'npm',
     command: 'npx',
     args: ['@modelcontextprotocol/server-filesystem'],
@@ -53,7 +53,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'sequential-thinking': {
     name: 'sequential-thinking',
     description: 'Dynamic and reflective problem-solving through thought sequences',
-    enabled: true,
+    enabled: false, // Disabled for local testing
     runtime: 'npm',
     command: 'npx',
     args: ['@modelcontextprotocol/server-sequential-thinking'],
@@ -66,7 +66,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'git': {
     name: 'git',
     description: 'Tools to read, search, and manipulate Git repositories',
-    enabled: true, // Python package confirmed working!
+    enabled: false, // Disabled for local testing
     runtime: 'uvx',
     command: 'uvx',
     args: ['mcp-server-git', '--repository', process.cwd()],
@@ -79,7 +79,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'memory': {
     name: 'memory',
     description: 'Knowledge graph-based persistent memory with entities, relations, and observations',
-    enabled: true, // Official MCP memory server with proper knowledge graph capabilities
+    enabled: false, // Disabled for local testing
     runtime: 'npm',
     command: 'npx',
     args: ['-y', '@modelcontextprotocol/server-memory'],
@@ -91,7 +91,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'fetch': {
     name: 'fetch',
     description: 'Web content fetching and conversion for efficient LLM usage',
-    enabled: false, // DISABLED - Redundant with DuckDuckGo's fetch-url capability
+    enabled: false,
     runtime: 'uvx',
     command: 'uvx',
     args: ['mcp-server-fetch'],
@@ -103,7 +103,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'github': {
     name: 'github',
     description: 'Official GitHub integration for repository management, PRs, issues',
-    enabled: false, // DISABLED - Too many tools (26), overwhelming for LLM
+    enabled: false,
     runtime: 'npm',
     command: 'npx',
     args: ['@modelcontextprotocol/server-github'],
@@ -119,7 +119,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'puppeteer': {
     name: 'puppeteer',
     description: 'Official Puppeteer server for browser automation and web scraping',
-    enabled: true, // ENABLED - Fewer tools (7) than Playwright (32), better for LLM
+    enabled: false, // Disabled for local testing
     runtime: 'npm',
     command: 'npx',
     args: ['@modelcontextprotocol/server-puppeteer'],
@@ -132,7 +132,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'python-execution': {
     name: 'python-execution',
     description: 'Secure Python code execution sandbox via Pydantic AI',
-    enabled: false, // Phase 5 - Requires Deno runtime, complex setup
+    enabled: false,
     runtime: 'node',
     command: 'deno',
     args: ['run', '-N', '-R=node_modules', '-W=node_modules', '--node-modules-dir=auto', 'jsr:@pydantic/mcp-run-python', 'stdio'],
@@ -145,7 +145,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'sqlite': {
     name: 'sqlite',
     description: 'Local SQLite database interaction and business intelligence',
-    enabled: false, // DISABLED - Package not available yet
+    enabled: false,
     runtime: 'npm',
     command: 'npx',
     args: ['@modelcontextprotocol/server-sqlite'],
@@ -157,7 +157,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'semgrep': {
     name: 'semgrep',
     description: 'Security vulnerability scanning for code analysis',
-    enabled: false, // DISABLED - Specialized tools, reducing complexity for LLM
+    enabled: false,
     runtime: 'uvx',
     command: 'uvx',
     args: ['semgrep-mcp'],
@@ -172,7 +172,7 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'postgres': {
     name: 'postgres',
     description: 'Read-only database access with schema inspection',
-    enabled: false, // DISABLED - Requires DATABASE_URL
+    enabled: false,
     runtime: 'npm',
     command: 'npx',
     args: ['@modelcontextprotocol/server-postgres'],
@@ -188,20 +188,20 @@ export const MCP_SERVER_REGISTRY: Record<string, EnhancedServerConfig> = {
   'duckduckgo-search': {
     name: 'duckduckgo-search',
     description: 'Privacy-focused web search using DuckDuckGo and Felo AI',
-    enabled: true, // ENABLED!
+    enabled: false, // Disabled for local testing
     runtime: 'npm',
     command: 'npx',
     args: ['-y', '@oevortex/ddg_search'],
     category: 'community',
     language: 'typescript',
-    requiresSetup: false, // No API key required
+    requiresSetup: false,
     phase: 6,
   },
 
   'context7': {
     name: 'context7',
     description: 'Up-to-date code documentation and library information for LLMs',
-    enabled: false, // DISABLED - Requires arguments
+    enabled: false,
     runtime: 'npm',
     command: 'npx',
     args: ['-y', 'context7'],

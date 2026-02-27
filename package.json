@@ -1,11 +1,11 @@
 {
-  "name": "orchestrator-mcp",
+  "name": "@iflow-mcp/phoenixrr2113-orchestrator-mcp",
   "version": "0.1.0",
   "description": "Intelligent MCP server orchestration and workflow coordination",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "orchestrator-mcp": "dist/index.js"
+    "iflow-mcp-phoenixrr2113-orchestrator-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "node scripts/build.js",
@@ -40,6 +40,7 @@
     "zod": "^3.25.71"
   },
   "devDependencies": {
+    "@types/json-schema": "^7.0.15",
     "@types/node": "^20.19.4",
     "dotenv": "^17.0.1",
     "tsx": "^4.19.2",
